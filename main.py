@@ -30,7 +30,7 @@ def main():
         
         try:
 
-            inizio = int(input('Vuoi iniziare una nuova partita?\n Yes => 1\n No => 2\n Risposta => '))
+            inizio = int(input('Vuoi iniziare una nuova partita?\n-----------------\n Yes => 1\n No => 2\n Risposta => '))
 
         except ValueError:
              
@@ -85,29 +85,54 @@ def partita():
     while True:
         
         try:
-            ripesco = input("Vuoi pescare un'altra carta?\n Yes => 1\n No => 2\n Scelta => ")
+            ripesco = int(input("Vuoi pescare un'altra carta?\n Yes => 1\n No => 2\n Scelta => "))
 
         except ValueError:
             print("Deve essere un numero tra 1 e 2")
             continue
 
         if ripesco == 2:
-            fine_partita()
+            tot_carteD = ripesco_dealer(cartaD1, cartaD2, tot_carteD)  # passa e riceve il valore aggiornato
+
+            if tot_carteD > 21:
+                print(f"{dealer.name} ha superato 21 \n Hai vinto la partita!!!")
+                break
+
+            fine_partita(tot_carteD, tot_carte)
+            break
 
         elif ripesco == 1:
-            ripescare()
+            tot_carte = ripescare(tot_carte)  # passa e riceve il valore aggiornato
+            
+            if tot_carte > 21:
+                print("Hai superato 21 \n Hai perso la partita!!!")
+                break
+
+            continue
 
 
-def ripescare():
+def ripescare(tot_carte):
 
-    pass
+    print("Hai deciso di prendere una nuova carta")
+    time.sleep(2)
+
+    nuova = random.randint(1,10)
+    print(f"Ti è uscita la carta numero {nuova}")
+    time.sleep(2)
+    tot_carte += nuova
+    print(f"Il tuo nuovo totale di carte è: {tot_carte}\n-----------------")
+    time.sleep(2)
+    return tot_carte
 
 
-def ripesco_dealer(cartaD2, tot_carteD):
+
+def ripesco_dealer(cartaD1, cartaD2, tot_carteD):
     
     print(f"{dealer.name} mostra la sua seconda carta\n {cartaD2}")
+    tot_carteD = cartaD1 + cartaD2
     time.sleep(2)
     print(f"{dealer.name} ha un numero totale di carte di {tot_carteD}")
+    time.sleep(2)
 
     while tot_carteD < 17:
 
@@ -116,15 +141,28 @@ def ripesco_dealer(cartaD2, tot_carteD):
         time.sleep(2)
 
         tot_carteD += nuova
-        print(f"Il totale di carte di {dealer.name} è {tot_carteD}")
-        return tot_carteD
+        print(f"Il totale di carte di {dealer.name} è {tot_carteD}\n-----------------")
+        time.sleep(2)
+
+    return tot_carteD
 
 
-def fine_partita(tot_carteD):
+def fine_partita(tot_carteD, tot_carte):
     
     print("Eccoci al fine partita, pronti a svelare le carte?")
+    time.sleep(2)
+    print(f"I punti di {dealer.name} sono: {tot_carteD}")
+    time.sleep(2)
+    print(f"I punti di {player.name} sono: {tot_carte}\n-----------------")
+    time.sleep(2)
+    
+    if tot_carte > tot_carteD:
+        print(f"Ha vinto il {player.name}!!!")
+    
+    else:
+        print(f"ha vinto {dealer.name}!!!")
 
-
+    return tot_carte, tot_carteD
 
 
 
