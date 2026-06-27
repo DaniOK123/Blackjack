@@ -1,4 +1,5 @@
 import random 
+import time
 
 class Dealer:
     def __init__(self, name):
@@ -52,22 +53,80 @@ def partita():
     tot_carte = 0
     tot_carteD = 0
 
-    print(f"il {dealer.name} ti da due carte")
+    #carte mie
+    print("-----------------")
+    print(f"{dealer.name} ti da due carte")
+    time.sleep(2)
 
     carta1 = random.randint(1,10)
     carta2 = random.randint(1,10)
     print(carta1)
+    time.sleep(2)
     print(carta2)
     tot_carte += carta1 + carta2 
-    print(f"Il tuo totale numero di carte è {tot_carte}")
-        
+    time.sleep(2)
+    print(f"Il tuo totale numero di carte è {tot_carte}\n-----------------")
+    time.sleep(2)
+
+    #carte del dealer        
     print(f"Ora il {dealer.name} prende due carte")
 
     cartaD1 = random.randint(1,10)
     cartaD2 = random.randint(1,10)
+    time.sleep(2)
     print(cartaD1)
+    time.sleep(2)
+    print(f"La seconda carta del {dealer.name} è nascosta")
     tot_carteD += cartaD1
-    print(f"Il numero totale di carte del {dealer.name} è {tot_carteD}")
+    time.sleep(2)
+    print(f"Il numero totale di carte del {dealer.name} è {tot_carteD} + ?\n-----------------")
+    time.sleep(2)
+
+    while True:
+        
+        try:
+            ripesco = input("Vuoi pescare un'altra carta?\n Yes => 1\n No => 2\n Scelta => ")
+
+        except ValueError:
+            print("Deve essere un numero tra 1 e 2")
+            continue
+
+        if ripesco == 2:
+            fine_partita()
+
+        elif ripesco == 1:
+            ripescare()
+
+
+def ripescare():
+
+    pass
+
+
+def ripesco_dealer(cartaD2, tot_carteD):
+    
+    print(f"{dealer.name} mostra la sua seconda carta\n {cartaD2}")
+    time.sleep(2)
+    print(f"{dealer.name} ha un numero totale di carte di {tot_carteD}")
+
+    while tot_carteD < 17:
+
+        nuova = random.randint(1,10)
+        print(f"{dealer.name} pesca: {nuova}")
+        time.sleep(2)
+
+        tot_carteD += nuova
+        print(f"Il totale di carte di {dealer.name} è {tot_carteD}")
+        return tot_carteD
+
+
+def fine_partita(tot_carteD):
+    
+    print("Eccoci al fine partita, pronti a svelare le carte?")
+
+
+
+
 
 
 def comando():
